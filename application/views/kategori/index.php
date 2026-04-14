@@ -1,35 +1,57 @@
-<div class="container-fluid">
+<?php $this->load->view('templates/header'); ?>
+<?php $this->load->view('templates/sidebar'); ?>
 
-<h2 class="h3 mb-4 text-gray-800">>Data Kategori</h2>
+<div id="content-wrapper" class="d-flex flex-column">
+<div id="content">
+<div class="container-fluid mt-4">
 
-<a href="<?= site_url('kategori/tambah'); ?>" class="btn btn-primary mb-3">Tambah</a>
+<h3>Data Kategori</h3>
 
-<div class="card shadow mb-4">
-    <div class="card-body">
-        <div class="table-responsive">
-<table class="table table-bordered" width="100%" celsspasing="0" id="dataTable">
-    <thead>
+<a href="<?= base_url('kategori/tambah') ?>" class="btn btn-primary mb-3">
+  Tambah Kategori
+</a>
+
+<table id="tabelKategori" class="table table-bordered table-striped">
+  <thead>
     <tr>
-        <th>No</th>
-        <th>Nama Kategori</th>
-        <th>Aksi</th>
+      <th>No</th>
+      <th>Nama Kategori</th>
+      <th>Aksi</th>
     </tr>
-</thead>
-<tbody>
-    <?php $no=1; foreach($kategori as $k): ?>
-        <tr>
-            <td><?= $no++; ?></td>
-            <td><?= $k->nama_kategori; ?></td>
-            <td>
-                <a href="<?= site_url('kategori/edit/'.$k->id); ?>"class="btn btn-warning btn-sm">Edit</a>
-                <a href="<?= site_url('kategori/hapus/'.$k->id); ?>"
-                    onclick="return confirm('Yakin?')" class="btn btn-danger btn-sm">Hapus</a>
-            </td>
-        </tr>
-        <?php endforeach; ?>
-    </tbody>
+  </thead>
+
+  <tbody>
+    <?php if(!empty($kategori)): ?>
+      <?php $no = 1; foreach($kategori as $k): ?>
+      <tr>
+        <td><?= $no++ ?></td>
+        <td><?= $k->nama_kategori ?></td>
+        <td>
+          <a href="<?= base_url('kategori/edit/'.$k->id) ?>" class="btn btn-warning btn-sm">Edit</a>
+          <a href="<?= base_url('kategori/hapus/'.$k->id) ?>" class="btn btn-danger btn-sm"
+             onclick="return confirm('Yakin hapus?')">Hapus</a>
+        </td>
+      </tr>
+      <?php endforeach; ?>
+    <?php else: ?>
+      <tr>
+        <td colspan="3" class="text-center">Data kosong</td>
+      </tr>
+    <?php endif; ?>
+  </tbody>
 </table>
-    </div>
-    </div>
-    </div>
-    </div>
+
+</div>
+</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function(){
+  $('#tabelKategori').DataTable();
+});
+</script>
+
+<?php $this->load->view('templates/footer'); ?>
